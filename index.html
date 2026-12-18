@@ -41,8 +41,13 @@ p{margin:0 0 1em}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);text-decoration:none;font-weight:600;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
 .btn:hover{transform:translateY(-2px);border-color:#3a3f4a}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.pri:hover{background:#ff7556}
+.btn.pri:hover{background:#3d78f2}
 .btn svg{width:18px;height:18px}
+/* magnetic hero buttons: the button leans toward the cursor, its label a little further */
+.btn.mag{transition:transform .25s,background .25s,border-color .25s,translate .5s cubic-bezier(.2,.9,.3,1.35)}
+.btn.mag .ml,.btn.mag svg{display:inline-block;transition:translate .5s cubic-bezier(.2,.9,.3,1.35)}
+.btn.mag.pull{transition:transform .25s,background .25s,border-color .25s,translate .12s ease-out}
+.btn.mag.pull .ml,.btn.mag.pull svg{transition:translate .12s ease-out}
 
 /* progress + cursor */
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--acc),#7aa5ff);transform-origin:0 50%;transform:scaleX(0);z-index:60}
@@ -464,8 +469,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="hero-row">
         <p class="lead fade-up" style="--dl:1.05s">Information and Service Management student at Aalto University and analyst trainee at Seedi. I'm eager to learn how AI will make work more effective, and I keep building my own AI skills hands-on. <em>I make things happen.</em></p>
         <div class="cta fade-up" style="--dl:1.25s">
-          <a class="btn pri" href="#experience">See my experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn pri mag" href="#experience"><span class="ml">See my experience</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn mag" href="#projects"><span class="ml">See my projects</span></a>
         </div>
       </div>
     </div>
@@ -919,6 +924,19 @@ track.addEventListener('click',e=>{if(hsMoved){e.preventDefault();e.stopPropagat
 track.addEventListener('dragstart',e=>{if(hs.classList.contains('pin'))e.preventDefault()});
 const clk=()=>{const s=hm(new Date());for(const c of $$('.clk'))c.textContent=s};clk();setInterval(clk,30000);
 boxFx();
+/* magnetic buttons */
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const mags=$$('.btn.mag');let mq=null;
+  const mset=(el,x,y)=>{el.style.translate=x||y?x.toFixed(1)+'px '+y.toFixed(1)+'px':''};
+  const magRun=()=>{const e=mq;mq=null;for(const b of mags){
+    const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),
+      zone=Math.abs(dx)<r.width/2+60&&Math.abs(dy)<r.height/2+50;
+    b.classList.toggle('pull',zone);
+    mset(b,zone?dx*.28:0,zone?dy*.38:0);
+    for(const c of b.querySelectorAll('.ml,svg'))mset(c,zone?dx*.12:0,zone?dy*.14:0)}};
+  addEventListener('pointermove',e=>{if(!mq)requestAnimationFrame(magRun);mq=e},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{for(const b of mags){b.classList.remove('pull');mset(b,0,0);for(const c of b.querySelectorAll('.ml,svg'))mset(c,0,0)}});
+}
 
 /* ---------- copy buttons ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;e.preventDefault();e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(err){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1600)});
