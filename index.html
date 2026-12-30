@@ -230,7 +230,7 @@ html.js .bx{box-shadow:0 0 0 1px rgba(43,102,232,calc(var(--g,0)*.45)),0 26px 70
 .pc{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:28px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .2s}
 .pc:hover{border-color:#3d424d}
 .pv{position:relative;height:300px;overflow:hidden;display:grid;place-items:center}
-.pc.m .pv{background:radial-gradient(120% 90% at 20% 0%,#1d3a7a,#0e1424 60%)}
+.pc.m .pv{background:radial-gradient(120% 90% at 20% 0%,#12506b,#0a1826 60%)}
 .pc.t .pv{background:radial-gradient(120% 90% at 80% 0%,#4a1515,#120d10 60%)}
 .pb{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px}
 .pb h3{font-size:30px}
@@ -262,11 +262,8 @@ html.js .bx{box-shadow:0 0 0 1px rgba(43,102,232,calc(var(--g,0)*.45)),0 26px 70
 .shot.phn{left:50%;right:auto;width:min(230px,56%);transform:translateX(-50%);border-radius:30px 30px 0 0;border:7px solid #1a1c21;border-bottom:0;background:#0e1117}
 .pc:hover .shot.phn{transform:translateX(-50%) translateY(-10px)}
 .shot-in{position:absolute;left:0;top:0;transform-origin:0 0}
-.shot-in.mu{width:860px;height:1000px}
-.shot-in.mu .mu-sc{overflow:hidden}
-.shot-in.mu.mup{width:380px;height:1100px}
-.shot-in.mup .mu-sc{padding:30px 14px 40px;padding-right:52px}
-.shot-in.mup .mu-sc>.mu-card{display:none}
+.shot-in.mu{width:380px;height:1100px}
+.shot-in.mu .mu-sc{overflow:hidden;padding-top:22px}
 .shot-in.trp{width:380px;height:1100px;overflow:hidden;background:#0e1117}
 .shot-in.trp .tr{overflow:hidden;padding-top:22px}
 /* mini mockups */
@@ -360,52 +357,78 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .screen{position:relative;border-radius:34px;overflow:hidden;background:#0e1117;height:min(760px,78vh);display:flex;flex-direction:column}
 .notch{height:32px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;color:#fff;font-weight:600;flex:none}
 .notch i{width:90px;height:24px;background:#000;border-radius:14px}
-.mu-scr{background:#f8fafc}.mu-scr .notch{color:#0f172a}
-.mu-scr .mu{flex:1;height:auto;min-height:0}
-.mu-scr .mu-sc{padding:12px 14px 40px;padding-right:50px}
+.mu-scr{background:#050d15}.mu-scr .mu{flex:1;height:auto;min-height:0}
 
-/* Muistilista app (light, blue) */
-.mu{--p:#2563eb;--ph:#1d4ed8;--dg:#dc2626;--bd:#e2e8f0;--tx:#0f172a;--tm:#64748b;position:relative;color:var(--tx);background:#f8fafc;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;height:680px;overflow:hidden}
-.mu-sc{height:100%;overflow-y:auto;padding:22px clamp(14px,3vw,28px) 40px;padding-right:clamp(48px,6vw,64px)}
-.mu h4{margin:0 0 16px;font-size:24px;letter-spacing:-.02em}
-.mu-card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
-.mu-card h5{margin:0 0 12px;font-size:16px}
-.mu input,.mu textarea,.mu select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx);margin-bottom:8px}
+/* Muistilista app (deep teal, cyan and gold; ring = next 14 days) */
+.mu{--line:#1d4a5c;--p:#35c4e8;--ph:#6fdcf5;--gold:#d9a441;--dg:#ff7a6b;--dgf:#b8362f;--sunk:#06121b;--unlit:#14303f;--tx:#e3f5fb;--tm:#8dacba;
+  --cbg:linear-gradient(160deg,#0d2433,#081621 70%);--mdisp:Bahnschrift,"DIN Alternate","Roboto Condensed",system-ui,sans-serif;
+  --cut:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));--cuts:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+  color-scheme:dark;position:relative;color:var(--tx);background:#050d15;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;height:680px;overflow:hidden}
+.mu-sc{height:100%;overflow-y:auto;padding:14px 14px 80px;background:radial-gradient(520px 420px at 50% -60px,#0d3346,transparent 70%) no-repeat local;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.mu h4,.mu h5,.mu h6{margin:0;font-family:var(--mdisp);line-height:1.3;letter-spacing:0;font-weight:600}
+.mu :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mu-hero{margin-bottom:24px}
+.mu-ring{display:block;width:230px;max-width:100%;height:auto;margin:0 auto 10px}
+.mu-ring .day{cursor:pointer;fill:none;stroke:var(--unlit);stroke-width:13}
+.mu-ring .day:hover{stroke:#24566e}
+.mu-ring .day.lit{stroke:var(--p);filter:drop-shadow(0 0 4px var(--p))}
+.mu-ring .day.lit.now{stroke:var(--gold);filter:drop-shadow(0 0 4px var(--gold))}
+.mu-ring .day.lit:hover{stroke:var(--tx)}
+.mu-ring text{font-family:var(--mdisp);text-anchor:middle;fill:var(--tx)}
+.boot .mu-ring .day{animation:ignite .35s ease-out backwards;animation-delay:calc(var(--i)*45ms)}
+.boot .mu-ring .core{animation:ignite .7s ease-out backwards}
+@keyframes ignite{from{opacity:0}}
+.mu-hero h4{font-size:34px}
+.mu-st{margin:0 0 14px;color:var(--tm)}.mu-st.late{color:var(--dg)}.mu-st.today{color:var(--gold)}
+.mu-nt{font-weight:600;overflow-wrap:anywhere}
+.mu-nx{font:600 34px/1.25 var(--mdisp);color:var(--p);font-variant-numeric:tabular-nums}
+.mu-hero.today .mu-nx{color:var(--gold)}
+.mu-meta{color:var(--tm);font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
+.mu-meta b{color:var(--tx);font-weight:600}
+.mu-t{--edge:var(--line);position:relative;isolation:isolate;background:var(--edge);clip-path:var(--cut);padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.mu-t::before{content:"";position:absolute;inset:2px;z-index:-1;background:var(--cbg);clip-path:var(--cut)}
+.mu-t.late{--edge:var(--dgf)}.mu-t.today{--edge:#94692a}
+.mu label{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
+.mu input,.mu textarea{display:block;width:100%;min-width:0;min-height:42px;margin-top:4px;padding:8px 10px;border:2px solid var(--line);border-radius:0;background:var(--sunk);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 .mu textarea{min-height:64px;resize:vertical}
-.mu input:focus,.mu textarea:focus{outline:2px solid var(--p);outline-offset:0;border-color:var(--p)}
-.mu-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.mu-b{border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;background:var(--p);color:#fff}
+.mu input:focus,.mu textarea:focus{outline:none;border-color:var(--p)}
+.mu ::placeholder{color:var(--tm);opacity:1}
+.mu-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+.mu-b{border:0;clip-path:var(--cuts);min-height:42px;padding:8px 18px;font:600 16px var(--mdisp);cursor:pointer;background:var(--p);color:#04121a}
 .mu-b:hover{background:var(--ph)}
-.mu-b.g{background:#e2e8f0;color:var(--tx)}
-.mu-b.g:hover{background:#cbd5e1}
-.mu-b.r{background:var(--dg)}
-.mu-b.s{min-height:36px;padding:0 12px;font-size:14px}
-.mu-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.mu-hd h5{margin:0}
-.mu-t{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px;animation:pop .4s ease}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.mu-tt{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.mu-tt b{font-size:16px;display:flex;gap:8px;align-items:center}
-.mu-meta{color:var(--tm);font-size:14px;margin-top:2px}
-.mu-cd{font-size:14px;font-weight:600;color:var(--p);margin-top:4px}
-.mu-cd.late{color:var(--dg)}
-.mu-sel{margin:8px 0 0;color:#334155;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.mu details summary{cursor:pointer;color:var(--p);font-size:14px;margin-top:6px}
-.mu-act{display:flex;gap:6px;flex:none}
-.mu-ic{width:36px;height:36px;border-radius:9px;border:1px solid var(--bd);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--tm)}
-.mu-ic:hover{color:var(--tx);border-color:#94a3b8}
-.mu-ic svg{width:16px;height:16px}
-.mu-conf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px;background:#fef2f2;border-radius:10px;font-size:14px;color:#991b1b}
-.d-late{background:#ef4444}.d-today{background:#f59e0b}.d-soon{background:#10b981}
-.mu-tab{position:absolute;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;background:var(--p);color:#fff;border:0;border-radius:12px 0 0 12px;padding:16px 10px;font-weight:600;cursor:pointer;z-index:3;font-size:14px}
-.mu-dr{position:absolute;top:0;right:0;bottom:0;width:min(400px,92%);background:#fff;border-left:1px solid var(--bd);box-shadow:-20px 0 40px rgba(15,23,42,.15);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.9,.2,1);z-index:4;display:flex;flex-direction:column}
-.mu-dr.open{transform:none}
-.mu-dr .mu-sc{padding-right:clamp(14px,3vw,22px)}
-.mu-g{background:#f1f5f9;border-radius:10px;padding:10px;margin-top:10px}
-.mu-gi{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
-.mu-gi:last-child{border:0}
-.mu-x{border:0;background:none;color:var(--dg);cursor:pointer;min-width:32px;min-height:32px;font-size:16px}
-.mu-empty{text-align:center;color:var(--tm);padding:30px 10px}
+.mu .mu-b:focus-visible{outline:2px solid var(--tx);outline-offset:-5px}
+.mu-b.s{min-height:36px;padding:4px 14px;font-size:15px}
+.mu-b.g{background:#17384a;color:var(--tx)}.mu-b.g:hover{background:#22506a}
+.mu-b.r{background:var(--dgf);color:#fff}.mu-b.r:hover{background:#cf463e}
+.mu-act .mu-b.r{background:#2a1a20;color:var(--dg)}.mu-act .mu-b.r:hover{background:var(--dgf);color:#fff}
+.mu summary{cursor:pointer}.mu summary::marker{color:var(--p)}
+.mu-add>summary{font:600 18px var(--mdisp)}.mu-add[open]>summary{margin-bottom:14px}
+.mu-more{margin-top:10px}.mu-more summary{color:var(--p);font-size:14px}
+.mu-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 8px}
+.mu-hd h5{font-size:21px;color:var(--ph)}
+.mu-day{margin:20px 0 8px;font-size:17px;color:var(--tm)}
+.mu h6.mu-day{margin:20px 0 8px}
+.mu-day.late{color:var(--dg)}.mu-day.today{color:var(--gold)}
+.mu-tn{font-weight:600;font-size:17px;line-height:1.4}
+.mu-act{display:flex;gap:6px;margin-top:12px}
+.mu-ch{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:14px;font-weight:600;color:var(--p);font-variant-numeric:tabular-nums}
+.mu-ch.today{color:var(--gold)}.mu-ch.late{color:var(--dg)}
+.mu-ce{display:flex;gap:3px}.mu-ce i{width:8px;height:11px;background:var(--unlit);transform:skewX(-20deg)}
+.mu-ce i.on{background:var(--p)}.today .mu-ce i.on{background:var(--gold)}.late .mu-ce i.on{background:var(--dgf)}
+.mu-sel{margin:10px 0 0;color:#b4d0dc;white-space:pre-wrap}
+.mu-box{background:var(--sunk);padding:14px;margin-top:12px}.mu-box p{margin:0 0 10px}
+.mu-bt{display:flex;flex-wrap:wrap;gap:8px}
+.mu-err{color:var(--dg);font-size:14px;margin:8px 0 0}
+.mu-empty{color:var(--tm);margin:10px 0}
+.mu-tab{position:absolute;right:16px;bottom:16px;z-index:3;border:0;clip-path:var(--cuts);background:var(--gold);color:#04121a;padding:10px 18px;min-height:42px;font:600 16px var(--mdisp);cursor:pointer}
+.mu-tab:hover{background:#ecbc5f}
+.mu-dr{position:absolute;inset:0;background:#07121c;visibility:hidden;transform:translateX(100%);transition:transform .25s ease,visibility 0s .25s;z-index:4}
+.mu-dr.open{transform:none;visibility:visible;transition:transform .25s ease}
+.mu-dr .mu-sc{background:none;padding-bottom:28px}
+.mu-dr .mu-hd{margin:0 0 14px}
+.mu-gs{margin-top:16px;font-size:14px}.mu-gs h6{font-size:15px;margin-bottom:6px}
+.mu-gi{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.mu-gi span{color:var(--tm)}.mu-gi b{color:var(--tx);font-size:16px}
 
 /* Treeniloki app (dark, red/green) */
 .tr{flex:1;overflow-y:auto;padding:10px 18px 28px;color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;scrollbar-width:thin}
@@ -634,8 +657,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
             <p class="small mute" id="hs-hint" hidden>Keep scrolling down: the cards slide sideways →</p>
           </div>
           <a class="pc m tilt" href="#muistilista">
-            <div class="pv"><div class="shot phn" aria-hidden="true"><div class="shot-in mu mup" id="prev-mu"></div></div></div>
-            <div class="pb"><h3>Muistilista</h3><p class="mute" style="margin:0">A deadline tracker with live countdowns, plus a drawer for lectures and meetings with guest lists.</p>
+            <div class="pv"><div class="shot phn" aria-hidden="true"><div class="shot-in mu" id="prev-mu"></div></div></div>
+            <div class="pb"><h3>Muistilista</h3><p class="mute" style="margin:0">A deadline tracker that shows the next 14 days as a glowing ring, plus a panel for lectures and meetings with guest lists.</p>
               <div class="chips"><span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">Apps Script</span><span class="chip">Google Sheets</span></div>
               <span class="go">Open project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
           </a>
@@ -680,7 +703,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <div class="kpi rv"><b data-count="1">0</b><span class="mute">HTML file, nothing to install</span></div>
         <div class="kpi rv" style="--d:.08s"><b data-count="10">0</b><span class="mute">commits so far</span></div>
         <div class="kpi rv" style="--d:.16s"><b data-count="340" data-suf="+">0</b><span class="mute">tasks tracked*</span></div>
-        <div class="kpi rv" style="--d:.24s"><b data-count="60" data-suf=" s">0</b><span class="mute">countdown refresh cycle</span></div>
+        <div class="kpi rv" style="--d:.24s"><b data-count="14">0</b><span class="mute">days ahead at a glance</span></div>
       </div>
       <p class="small mute" style="margin-top:16px">* Sample figure.</p>
     </div>
@@ -693,8 +716,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <p class="mute rv" style="margin-top:14px">This is the real interface, translated to English and running offline. Your changes stay in this browser.</p>
         <ol class="rv">
           <li>Add a task with a date and time. It drops into place by deadline.</li>
-          <li>Watch the dot: red is overdue, amber is today, green is upcoming.</li>
-          <li>Open <b>Lectures &amp; meetings</b> on the right edge and add a guest.</li>
+          <li>Read the ring: each segment is one of the next 14 days. Tap a lit one to jump to that day.</li>
+          <li>Open <b>Lectures</b> in the bottom corner and add a guest.</li>
         </ol>
         <button class="btn rv" id="mu-reset" type="button">Reset demo data</button>
       </div>
@@ -706,12 +729,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="wrap">
       <div class="sh"><h2 class="rv">What it does</h2><p class="rv">Small on purpose. Every feature earned its place by being missed.</p></div>
       <div class="feats">
-        <div class="feat rv"><i></i><h3>Live countdowns</h3><p>Each task shows days, hours and minutes left, and flips to "overdue" in red the moment it passes.</p></div>
-        <div class="feat rv" style="--d:.08s"><i></i><h3>Always in order</h3><p>Tasks sort themselves by deadline. Leave the date blank and it defaults to now.</p></div>
-        <div class="feat rv" style="--d:.16s"><i></i><h3>Edit in place</h3><p>Change any field inline. Deleting asks once, inside the card, never in a pop-up.</p></div>
-        <div class="feat rv" style="--d:.24s"><i></i><h3>Meetings with guests</h3><p>A side drawer for lectures and meetings, each with its own guest list and notes.</p></div>
+        <div class="feat rv"><i></i><h3>The next 14 days in a ring</h3><p>Every segment is a day and lights up when something is due. The number in the middle is what is still open.</p></div>
+        <div class="feat rv" style="--d:.08s"><i></i><h3>Deadlines that drain</h3><p>Each task has a charge bar with one cell per day. Cells go out as the deadline nears, and the card turns red once it has passed.</p></div>
+        <div class="feat rv" style="--d:.16s"><i></i><h3>Grouped by day</h3><p>Tasks sort themselves under Overdue, Today, Tomorrow and each date after that. Edit any of them inside the card.</p></div>
+        <div class="feat rv" style="--d:.24s"><i></i><h3>Meetings with guests</h3><p>A side panel for lectures and meetings, each with its own guest list and notes.</p></div>
         <div class="feat rv" style="--d:.32s"><i></i><h3>Cleans up after itself</h3><p>Meetings remove themselves two hours after they start, so the list stays current.</p></div>
-        <div class="feat rv" style="--d:.4s"><i></i><h3>Remembers the drawer</h3><p>The drawer opens the way you left it and closes with Escape or a click outside.</p></div>
+        <div class="feat rv" style="--d:.4s"><i></i><h3>Remembers the panel</h3><p>The panel opens the way you left it and closes with Escape or a click outside.</p></div>
       </div>
     </div>
   </section>
@@ -955,7 +978,7 @@ const MK='ak-demo-muisti-v1';
 function muSeed(){const t=new Date();const at=(d,h,mi)=>{const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+d,h,mi);return{date:ymd(x),time:hm(x)}};
   return{tasks:[
     {id:uid(),t:'Renew bus card',d:'Monthly pass ran out. Do it in the app before Monday.',...at(-1,9,0)},
-    {id:uid(),t:'Gym: push day',d:'Bench, overhead press, dips.',...at(0,18,0)},
+    {id:uid(),t:'Gym: push day',d:'Bench, overhead press, dips.',...(t.getHours()<18?at(0,18,0):at(0,23,59))},
     {id:uid(),t:'Business analytics assignment 3',d:'Regression on the retail dataset. Write up the findings in max 4 pages, include residual plots, and remember to submit the notebook as well as the PDF.',...at(2,23,59)},
     {id:uid(),t:'Prepare for team meeting',d:'Slides for the market sizing part.',...at(5,12,0)},
     {id:uid(),t:"Mum's birthday present",d:'',...at(11,17,0)}],
@@ -965,50 +988,70 @@ function muSeed(){const t=new Date();const at=(d,h,mi)=>{const x=new Date(t.getF
    open:false}}
 let MU=store.get(MK,null)||muSeed();let muUI={edit:null,conf:null,lconf:null,gform:null};
 const muSave=()=>{store.set(MK,MU);setTimeout(()=>updatePreviews(),0)};
-const icoEdit='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
-const icoDel='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
-function cdText(due){const now=new Date();let ms=due-now;const late=ms<0;ms=Math.abs(ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return{late,txt:`${late?'Overdue by':'Time left:'} ${d} d ${h} h ${m} min`}}
-function dotCls(due){const now=new Date();if(due<now)return'd-late';if(ymd(due)===ymd(now))return'd-today';return'd-soon'}
+const MD=14;
+const muDays=d=>{const a=new Date(),b=new Date(d);a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+const muState=d=>!d?'none':d<=new Date()?'late':muDays(d)===0?'today':'ahead';
 const fmtDay=x=>x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const muLabel=d=>{if(!d)return'No date';const n=muDays(d);return n===0?'Today':n===1?'Tomorrow':fmtDay(d)};
+function muDur(ms){const t=Math.floor(Math.abs(ms)/6e4),d=Math.floor(t/1440),h=Math.floor(t%1440/60);return`${d?d+' d ':''}${d||h?h+' h ':''}${t%60} min`}
+const muSort=a=>a.map(x=>({...x,due:parseLocal(x.date,x.time)})).sort((x,y)=>(x.due?+x.due:9e15)-(y.due?+y.due:9e15));
+/* the ring: segment 1 (top) is today, then clockwise */
+function muRing(counts,total,late){
+  const step=360/MD,half=step/2-2,at=(g,r)=>{const a=g*Math.PI/180;return`${(Math.sin(a)*r).toFixed(2)} ${(-Math.cos(a)*r).toFixed(2)}`},t=new Date();
+  const days=counts.map((n,i)=>{const m=i*step;return`<path class="day${n?' lit':''}${i?'':' now'}" style="--i:${i}" data-a="day" data-i="${i}" d="M${at(m-half,86)}A86 86 0 0 1 ${at(m+half,86)}"><title>${muLabel(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i))}: ${n} ${n===1?'task':'tasks'}</title></path>`}).join('');
+  const tone=late?'#ff5a4a':counts[0]?'#d9a441':'#35c4e8';
+  return`<svg class="mu-ring" viewBox="-110 -110 220 220" role="img" aria-label="${total} open tasks, ${late} overdue, ${counts.reduce((a,b)=>a+b,0)} in the next ${MD} days"><defs><radialGradient id="mu-glow"><stop offset="0" stop-color="${tone}" stop-opacity=".5"/><stop offset=".6" stop-color="${tone}" stop-opacity=".16"/><stop offset="1" stop-color="${tone}" stop-opacity=".04"/></radialGradient></defs>
+    <circle r="102" fill="none" stroke="#2a6f88" stroke-width="4" pathLength="280" stroke-dasharray="1 4" stroke-dashoffset=".5"/>${days}
+    <g class="core" fill="none" stroke="${tone}"><circle r="70" stroke-width="1.5" opacity=".45"/><circle r="62" stroke-width="4" pathLength="360" stroke-dasharray="96 24" stroke-dashoffset="48" transform="rotate(-90)"/><circle r="55" fill="url(#mu-glow)" stroke="none"/></g>
+    <text y="11" font-size="46" font-weight="600">${total}</text><text y="29" font-size="13">open</text></svg>`}
+function muHero(){
+  const ts=muSort(MU.tasks),counts=Array(MD).fill(0);let late=0;
+  for(const t of ts){const s=muState(t.due);if(s==='late')late++;else if(t.due&&muDays(t.due)<MD)counts[muDays(t.due)]++}
+  const nx=ts.find(t=>['today','ahead'].includes(muState(t.due)));
+  const st=late?`${late} overdue`:counts[0]?`${counts[0]} left today`:ts.length?'No deadlines today':'All done';
+  return`<div class="mu-hero ${nx?muState(nx.due):''}">${muRing(counts,ts.length,late)}<h4>To-do list</h4><p class="mu-st ${late?'late':counts[0]?'today':''}">${st}</p>${nx?`<div class="mu-nt">${esc(nx.t)}</div><div class="mu-nx">${muDur(nx.due-new Date())}</div><div class="mu-meta">${muLabel(nx.due)} at ${hm(nx.due)}</div>`:''}</div>`}
+/* charge bar: one cell is one day, cells go out as the deadline nears */
+function muCharge(due){if(!due)return'';const s=muState(due),ms=due-new Date(),lit=s==='late'?MD:Math.min(MD,Math.ceil(ms/864e5));
+  return`<div class="mu-ch ${s}" data-due="${+due}"><span class="mu-ce" aria-hidden="true">${Array.from({length:MD},(_,i)=>`<i${i<lit?' class="on"':''}></i>`).join('')}</span><span>${s==='late'?`Overdue ${muDur(ms)}`:`${muDur(ms)} left`}</span></div>`}
+const muMeta=due=>due?`<div class="mu-meta"><b>${fmtDay(due)}</b> at <b>${hm(due)}</b></div>`:'';
 function muRender(){
   const root=$('#mu');if(!root)return;
-  const tasks=[...MU.tasks].sort((a,b)=>(parseLocal(a.date,a.time)||Infinity)-(parseLocal(b.date,b.time)||Infinity));
-  const now=new Date();
-  const list=tasks.length?tasks.map(it=>{const due=parseLocal(it.date,it.time)||now;const cd=cdText(due);
-    if(muUI.edit===it.id)return`<div class="mu-t"><input id="e-t" value="${esc(it.t)}" aria-label="Title"><textarea id="e-d" aria-label="Details">${esc(it.d)}</textarea><div class="mu-row"><input type="date" id="e-date" value="${esc(it.date)}" aria-label="Date"><input type="time" id="e-time" value="${esc(it.time)}" aria-label="Time"></div><div style="display:flex;gap:8px"><button class="mu-b s" data-a="esave" data-id="${it.id}">Save</button><button class="mu-b g s" data-a="ecancel">Cancel</button></div></div>`;
-    const det=it.d?(it.d.length>70?`<details><summary>Show full details</summary><p class="mu-sel">${esc(it.d)}</p></details>`:`<p class="mu-sel">${esc(it.d)}</p>`):'';
-    const conf=muUI.conf===it.id?`<div class="mu-conf">Delete this task?<button class="mu-b r s" data-a="del" data-id="${it.id}">Yes, delete</button><button class="mu-b g s" data-a="nodel">Cancel</button></div>`:'';
-    return`<div class="mu-t"><div class="mu-tt"><div><b><i class="dot ${dotCls(due)}"></i>${esc(it.t)}</b><div class="mu-meta">${fmtDay(due)} at ${hm(due)}</div><div class="mu-cd ${cd.late?'late':''}" data-due="${due.getTime()}">${cd.txt}</div></div><div class="mu-act"><button class="mu-ic" data-a="edit" data-id="${it.id}" aria-label="Edit">${icoEdit}</button><button class="mu-ic" data-a="ask" data-id="${it.id}" aria-label="Delete">${icoDel}</button></div></div>${det}${conf}</div>`}).join(''):`<div class="mu-empty">Nothing coming up. Add your first task above.</div>`;
-  const lecs=[...MU.lectures].sort((a,b)=>(parseLocal(a.date,a.time)||0)-(parseLocal(b.date,b.time)||0));
-  const llist=lecs.length?lecs.map(l=>{const due=parseLocal(l.date,l.time)||now;
-    const g=l.guests.map((x,i)=>`<div class="mu-gi"><span><b>${esc(x.name)}</b>${x.info?`<br><span style="color:#64748b">${esc(x.info)}</span>`:''}</span><button class="mu-x" data-a="gdel" data-id="${l.id}" data-i="${i}" aria-label="Remove guest">✕</button></div>`).join('');
-    const gf=muUI.gform===l.id?`<div style="margin-top:8px"><input id="g-n" placeholder="Guest name" aria-label="Guest name"><textarea id="g-i" placeholder="Notes" aria-label="Guest notes" style="min-height:48px"></textarea><div style="display:flex;gap:6px"><button class="mu-b s" data-a="gsave" data-id="${l.id}">Add</button><button class="mu-b g s" data-a="gcancel">Cancel</button></div></div>`:`<button class="mu-b g s" style="margin-top:8px" data-a="gadd" data-id="${l.id}">+ Add guest</button>`;
-    const conf=muUI.lconf===l.id?`<div class="mu-conf">Delete this meeting?<button class="mu-b r s" data-a="ldel" data-id="${l.id}">Yes, delete</button><button class="mu-b g s" data-a="nodel">Cancel</button></div>`:'';
-    return`<div class="mu-t"><div class="mu-tt"><div><b>${esc(l.name)}</b><div class="mu-meta">${fmtDay(due)} at ${hm(due)}</div>${l.desc?`<div class="mu-sel" style="margin-top:2px">${esc(l.desc)}</div>`:''}</div><button class="mu-ic" data-a="lask" data-id="${l.id}" aria-label="Delete meeting">${icoDel}</button></div>${conf}<div class="mu-g"><b style="font-size:14px">Guests (${l.guests.length})</b>${g}${gf}</div></div>`}).join(''):`<div class="mu-empty">No upcoming lectures or meetings.</div>`;
+  const btn=(a,id,txt,c='')=>`<button type="button" class="mu-b s ${c}" data-a="${a}" data-id="${id}">${txt}</button>`;
+  const conf=(q,a,id)=>`<div class="mu-box"><p>${q}</p><div class="mu-bt">${btn(a,id,'Yes, delete','r')}${btn('nodel',id,'Cancel','g')}</div></div>`;
+  let prev=null;
+  const list=muSort(MU.tasks).map(it=>{const s=muState(it.due),lab=s==='late'?'Overdue':muLabel(it.due);
+    const head=lab===prev?'':`<h6 class="mu-day ${s}"${s==='late'||s==='none'?'':` data-day="${muDays(it.due)}"`}>${lab}</h6>`;prev=lab;
+    const det=!it.d?'':it.d.length>70?`<details class="mu-more"><summary>Show full details</summary><p class="mu-sel">${esc(it.d)}</p></details>`:`<p class="mu-sel">${esc(it.d)}</p>`;
+    const ed=muUI.edit===it.id?`<div class="mu-box"><label>Title<input id="e-t" value="${esc(it.t)}"></label><label>Details<textarea id="e-d">${esc(it.d)}</textarea></label><div class="mu-row"><label>Date<input type="date" id="e-date" value="${esc(it.date)}"></label><label>Time<input type="time" id="e-time" value="${esc(it.time)}"></label></div><div class="mu-bt">${btn('esave',it.id,'Save')}${btn('ecancel',it.id,'Cancel','g')}</div></div>`:'';
+    return`${head}<div class="mu-t ${s}"><div class="mu-tn">${esc(it.t)}</div>${muMeta(it.due)}${muCharge(it.due)}<div class="mu-act">${btn('edit',it.id,'Edit','g')}${btn('ask',it.id,'Delete','r')}</div>${det}${muUI.conf===it.id?conf(`Delete "${esc(it.t)}"?`,'del',it.id):''}${ed}</div>`}).join('')||'<p class="mu-empty">Nothing coming up. Add your first task above.</p>';
+  const llist=muSort(MU.lectures).map(l=>{
+    const g=l.guests.map((x,i)=>`<div class="mu-gi"><span><b>${esc(x.name)}</b>${x.info?`<br>${esc(x.info)}`:''}</span><button type="button" class="mu-b g s" data-a="gdel" data-id="${l.id}" data-i="${i}" aria-label="Remove guest">✕</button></div>`).join('')||'<p class="mu-empty">No guests yet.</p>';
+    const gf=muUI.gform===l.id?`<div class="mu-box"><label>Guest name<input id="g-n"></label><label>About the guest<textarea id="g-i" placeholder="Title, organisation, topic..."></textarea></label><div class="mu-bt">${btn('gsave',l.id,'Save guest')}${btn('gcancel',l.id,'Cancel','g')}</div></div>`:btn('gadd',l.id,'Add guest','g');
+    return`<div class="mu-t ${muState(l.due)}"><div class="mu-tn">${esc(l.name)}</div>${muMeta(l.due)}${muCharge(l.due)}<div class="mu-act">${btn('lask',l.id,'Delete','r')}</div>${l.desc?`<p class="mu-sel">${esc(l.desc)}</p>`:''}${muUI.lconf===l.id?conf(`Delete "${esc(l.name)}" and its guests?`,'ldel',l.id):''}<div class="mu-gs"><h6>Guests (${l.guests.length})</h6>${g}${gf}</div></div>`}).join('')||'<p class="mu-empty">No lectures or meetings.</p>';
   const nd=new Date();
-  root.innerHTML=`<div class="mu-sc"><h4>To-do list</h4>
-    <div class="mu-card"><h5>Add a new task</h5><input id="in-t" placeholder="e.g. Workout" aria-label="Task title"><textarea id="in-d" placeholder="Details..." aria-label="Details"></textarea><div class="mu-row"><input type="date" id="in-date" value="${ymd(nd)}" aria-label="Date"><input type="time" id="in-time" value="${hm(nd)}" aria-label="Time"></div><button class="mu-b" data-a="add" style="width:100%">Save task</button><div id="mu-err" style="color:#dc2626;font-size:14px;margin-top:6px" hidden>Give the task a title first.</div></div>
-    <div class="mu-hd"><h5>Upcoming tasks</h5><button class="mu-b g s" data-a="refresh">Refresh</button></div>${list}</div>
-    <button class="mu-tab" data-a="open" aria-expanded="${MU.open}">Lectures &amp; meetings</button>
-    <aside class="mu-dr ${MU.open?'open':''}" aria-label="Lectures and meetings"><div class="mu-sc"><div class="mu-hd"><h4 style="margin:0;font-size:20px">Lectures &amp; meetings</h4><button class="mu-ic" data-a="close" aria-label="Close">✕</button></div>
-    <div class="mu-card" style="margin-top:14px"><input id="l-n" placeholder="Name" aria-label="Meeting name"><input id="l-k" placeholder="Description" aria-label="Description"><div class="mu-row"><input type="date" id="l-date" value="${ymd(nd)}" aria-label="Date"><input type="time" id="l-time" value="10:00" aria-label="Time"></div><button class="mu-b" data-a="ladd" style="width:100%">Save</button></div>
-    <h5 style="margin:6px 0 10px;font-size:15px">Upcoming lectures and meetings</h5>${llist}</div></aside>`;
+  root.innerHTML=`<div class="mu-sc">${muHero()}
+    <details class="mu-t mu-add"${MU.addOpen===false?'':' open'}><summary>Add a new task</summary><label>What do you want to remember?<input id="in-t" placeholder="e.g. Workout"></label><label>Details<textarea id="in-d" placeholder="More info..."></textarea></label><div class="mu-row"><label>Date<input type="date" id="in-date" value="${ymd(nd)}"></label><label>Time<input type="time" id="in-time" value="${hm(nd)}"></label></div><button type="button" class="mu-b" data-a="add">Save task</button><p id="mu-err" class="mu-err" hidden>Give the task a title first.</p></details>
+    <div class="mu-hd"><h5>Upcoming tasks</h5><button type="button" class="mu-b g s" data-a="refresh">Refresh</button></div>${list}</div>
+    <button type="button" class="mu-tab" data-a="open" aria-expanded="${!!MU.open}" aria-label="Lectures and meetings">Lectures</button>
+    <aside class="mu-dr ${MU.open?'open':''}" aria-label="Lectures and meetings"><div class="mu-sc"><div class="mu-hd"><h5>Lectures &amp; meetings</h5><button type="button" class="mu-b g s" data-a="close" aria-label="Close">✕</button></div>
+    <div class="mu-t"><h6 style="font-size:17px;margin-bottom:12px">Add a lecture or meeting</h6><label>Name<input id="l-n" placeholder="e.g. Guest lecture"></label><label>About it<textarea id="l-k" placeholder="Place, topic, notes..."></textarea></label><div class="mu-row"><label>Date<input type="date" id="l-date" value="${ymd(nd)}"></label><label>Time<input type="time" id="l-time" value="${hm(nd)}"></label></div><button type="button" class="mu-b" data-a="ladd">Save</button></div>
+    <h6 class="mu-day">Upcoming lectures and meetings</h6>${llist}</div></aside>`;
 }
+function muDrawer(open){MU.open=open;$('#mu .mu-dr').classList.toggle('open',open);$('#mu .mu-tab').setAttribute('aria-expanded',open);muSave()}
 function muClick(e){
-  const b=e.target.closest('[data-a]');const root=$('#mu');
-  if(!b){if(MU.open&&!e.target.closest('.mu-dr')){MU.open=false;muSave();muRender()}return}
+  const b=e.target.closest('[data-a]');const root=$('#mu');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,v=s=>($(s,root)?.value||'').trim();
+  if(a==='open'||a==='close'){muDrawer(a==='open');return}
+  if(a==='day'){const h=$(`[data-day="${b.dataset.i}"]`,root),s=$('.mu-sc',root);if(h)s.scrollTo({top:s.scrollTop+h.getBoundingClientRect().top-s.getBoundingClientRect().top-12,behavior:RM?'auto':'smooth'});return}
   if(a==='add'){const t=v('#in-t');if(!t){$('#mu-err',root).hidden=false;$('#in-t',root).focus();return}const n=new Date();MU.tasks.push({id:uid(),t,d:v('#in-d'),date:v('#in-date')||ymd(n),time:v('#in-time')||hm(n)})}
-  else if(a==='edit'){muUI.edit=id;muUI.conf=null}
+  else if(a==='edit'){muUI.edit=muUI.edit===id?null:id;muUI.conf=null}
   else if(a==='ecancel')muUI.edit=null;
   else if(a==='esave'){const it=MU.tasks.find(x=>x.id===id);if(it){it.t=v('#e-t')||it.t;it.d=v('#e-d');it.date=v('#e-date');it.time=v('#e-time')}muUI.edit=null}
-  else if(a==='ask'){muUI.conf=id;muUI.edit=null}
+  else if(a==='ask'){muUI.conf=muUI.conf===id?null:id;muUI.edit=null}
   else if(a==='nodel'){muUI.conf=null;muUI.lconf=null}
   else if(a==='del'){MU.tasks=MU.tasks.filter(x=>x.id!==id);muUI.conf=null}
-  else if(a==='open'){MU.open=!MU.open}
-  else if(a==='close'){MU.open=false}
-  else if(a==='ladd'){const n=v('#l-n');if(!n){$('#l-n',root).focus();return}MU.lectures.push({id:uid(),name:n,desc:v('#l-k'),date:v('#l-date'),time:v('#l-time'),guests:[]})}
-  else if(a==='lask')muUI.lconf=id;
+  else if(a==='ladd'){const n=v('#l-n');if(!n){$('#l-n',root).focus();return}const t=new Date();MU.lectures.push({id:uid(),name:n,desc:v('#l-k'),date:v('#l-date')||ymd(t),time:v('#l-time')||hm(t),guests:[]})}
+  else if(a==='lask')muUI.lconf=muUI.lconf===id?null:id;
   else if(a==='ldel'){MU.lectures=MU.lectures.filter(x=>x.id!==id);muUI.lconf=null}
   else if(a==='gadd')muUI.gform=id;
   else if(a==='gcancel')muUI.gform=null;
@@ -1017,15 +1060,18 @@ function muClick(e){
   const sc=$('.mu-sc',root)?.scrollTop||0,dsc=$('.mu-dr .mu-sc',root)?.scrollTop||0;
   muSave();muRender();
   const s1=$('.mu-sc',root),s2=$('.mu-dr .mu-sc',root);if(s1)s1.scrollTop=sc;if(s2)s2.scrollTop=dsc;
-  if(a==='edit'){$('#e-t',root)?.focus()}
+  if(a==='edit')$('#e-t',root)?.focus({preventScroll:true});
 }
 function muPrune(){const lim=Date.now()-120*6e4;const before=MU.lectures.length;MU.lectures=MU.lectures.filter(l=>{const d=parseLocal(l.date,l.time);return !d||d.getTime()>lim});if(MU.lectures.length!==before){muSave();if(!$('#v-muistilista').hidden)muRender()}}
 let muInit=false;
 function initMu(){if(muInit){muRender();return}muInit=true;muPrune();muRender();
   const root=$('#mu');root.addEventListener('click',muClick);
-  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&MU.open){MU.open=false;muSave();muRender()}if(e.key==='Enter'&&e.target.id==='in-t'){e.preventDefault();$('[data-a=add]',root).click()}});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&MU.open)muDrawer(false);if(e.key==='Enter'&&e.target.id==='in-t'){e.preventDefault();$('[data-a=add]',root).click()}});
   root.addEventListener('input',e=>{if(e.target.id==='in-t')$('#mu-err',root).hidden=true});
-  setInterval(()=>{for(const el of $$('.mu-cd[data-due]',root)){const c=cdText(+el.dataset.due);el.textContent=c.txt;el.classList.toggle('late',c.late)}muPrune()},30000);
+  root.addEventListener('toggle',e=>{if(e.target.matches('.mu-add')&&e.target.open!==(MU.addOpen!==false)){MU.addOpen=e.target.open;muSave()}},true);
+  /* the ring lights up once, when the phone first scrolls into view */
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();root.classList.add('boot');setTimeout(()=>root.classList.remove('boot'),1500)}},{threshold:.15});io.observe(root);
+  setInterval(()=>{for(const el of $$('.mu-ch[data-due]',root))el.outerHTML=muCharge(new Date(+el.dataset.due));const h=$('.mu-hero',root);if(h)h.outerHTML=muHero();muPrune()},30000);
   $('#mu-reset').addEventListener('click',()=>{MU=muSeed();muUI={edit:null,conf:null,lconf:null,gform:null};muSave();muRender()});
 }
 
@@ -1155,7 +1201,7 @@ addEventListener('resize',xpUpdate);xpUpdate();
 const noIds=h=>h.replace(/\s(id|for)="[^"]*"/g,'');
 function updatePreviews(){
   const pm=$('#prev-mu'),pt=$('#prev-tr');
-  if(pm){if(!$('#mu').innerHTML)muRender();pm.innerHTML=noIds($('#mu').innerHTML).replace('mu-dr open','mu-dr')}
+  if(pm){if(!$('#mu').innerHTML)muRender();pm.innerHTML=noIds($('#mu').innerHTML).replace('mu-dr open','mu-dr').replace('<radialGradient','<radialGradient id="mu-glow-p"').replace('#mu-glow','#mu-glow-p')}
   if(pt){const sa=tv.showAll,su=tv.sure;tv.showAll=false;tv.sure=null;pt.innerHTML=noIds(trHome());tv.showAll=sa;tv.sure=su}
 }
 const shotObs=new ResizeObserver(es=>{for(const e of es){const s=e.target,i=s.firstElementChild;if(s.clientWidth)i.style.transform=`scale(${s.clientWidth/i.offsetWidth})`}});
